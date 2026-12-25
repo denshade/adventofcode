@@ -44,4 +44,11 @@ class A5Test {
         assertEquals(1, A5.doOperations(List.of(A5.Operation.ADD9,A5.Operation.OCT, A5.Operation.BKSP)));
     }
 
+    @Test
+    void loopSolutions() {
+        //[*7] [*8] [bksp] [0->1] [1->9] [oct] [8] [/2] [9]
+        assertEquals(4268, A5.sumOptions(List.of(A5.Operation.MUL7, A5.Operation.MUL8, A5.Operation.BKSP, A5.Operation.REP0TO1, A5.Operation.REP1TO9, A5.Operation.OCT, A5.Operation.ADD8, A5.Operation.DIV2, A5.Operation.ADD9)));
+
+    }
+
 }
