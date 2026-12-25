@@ -50,16 +50,18 @@ public class A6 {
         for (int y = 0; y < square; y++) {
             for (int x = 0; x < square; x++) {
                 if (map[y][x] != 0) continue;
-                if (x == 0 && y == 0) continue;
                 //Get possible solutions around the current position.
                 var solutions = getPossibleOptions(map, y, x, network);
-                if (solutions.isEmpty()) return null;
+                if (solutions.isEmpty()) {
+                    return null;
+                }
                 if (solutions.size() == 1) {
                     map[y][x] = solutions.iterator().next();
                 } else {
                     for (var solution : solutions) {
-                        map[y][x] = solution;
-                        var v = buildMap(network, square, map.clone());
+                        var clonedMap = clone(map);
+                        clonedMap[y][x] = solution;
+                        var v = buildMap(network, square, clonedMap);
                         if (v != null) {
                             return v;
                         }
@@ -71,11 +73,12 @@ public class A6 {
     }
 
     public static int[][] clone(int[][] map) {
-        return map.clone();
+        return Arrays.stream(map).map(int[]::clone).toArray(int[][]::new);
+
     }
 
     public static Set<Integer> getPossibleOptions(int[][] map, int y, int x, Map<Integer, Node> network) {
-        List<Set<Integer>> solutions = new ArrayList<>();
+        List<Set<Integer>> solutions = new ArrayList<>(4);
         //find the set of solutions top, left, bottom and right. and intersect.
         if (y - 1 >= 0) {
             if (map[y - 1][x] != 0) {
@@ -96,6 +99,9 @@ public class A6 {
             if (map[y][x + 1] != 0) {
                 solutions.add(new HashSet<>(network.get(map[y][x + 1]).connected));
             }
+        }
+        if (solutions.isEmpty()) {
+            return Set.of();
         }
         //Filter out if the solution is already in the matrix.
         var result = solutions.get(0);

@@ -1605,6 +1605,11 @@ class A6Test {
     }
 
     @Test
+    void checkNetworkMapT(){
+        assertEquals(6, A6.buildMap(A6.parseNetwork(t.split("\n")))[20][20]);
+    }
+
+    @Test
     void checkNetwork2() {
         assertEquals(Set.of(4,3,2,7), A6.getCorners(A6.parseNetwork(t.split("\n"))));
     }
