@@ -32,9 +32,13 @@ public class A6 {
         }
         return nodes;
     }
+    private static Set<Integer> cache;
 
     public static Set<Integer> getCorners(Map<Integer, Node> network) {
-        return network.values().stream().filter(Node::isCorner).map(e -> e.number).collect(Collectors.toSet());
+        if (cache == null) {
+            cache = network.values().stream().filter(Node::isCorner).map(e -> e.number).collect(Collectors.toUnmodifiableSet());
+        }
+        return cache;
     }
 
     public static int[][] buildMap(Map<Integer, Node> network) {
@@ -59,9 +63,8 @@ public class A6 {
                     map[y][x] = solutions.iterator().next();
                 } else {
                     for (var solution : solutions) {
-                        var clonedMap = clone(map);
-                        clonedMap[y][x] = solution;
-                        var v = buildMap(network, square, clonedMap);
+                        map[y][x] = solution;
+                        var v = buildMap(network, square, clone(map));
                         if (v != null) {
                             return v;
                         }
@@ -79,6 +82,10 @@ public class A6 {
 
     public static Set<Integer> getPossibleOptions(int[][] map, int y, int x, Map<Integer, Node> network) {
         List<Set<Integer>> solutions = new ArrayList<>(4);
+        var len = map.length - 1;
+        if (x == len && y == 0 || x == 0 && y == len || x == len && y == len) {
+            solutions.add(getCorners(network));
+        }
         //find the set of solutions top, left, bottom and right. and intersect.
         if (y - 1 >= 0) {
             if (map[y - 1][x] != 0) {
@@ -103,12 +110,12 @@ public class A6 {
         if (solutions.isEmpty()) {
             return Set.of();
         }
-        //Filter out if the solution is already in the matrix.
-        var result = solutions.get(0);
+        var result = new HashSet<>(solutions.get(0));
         for (Set s : solutions) {
             result.retainAll(s);
         }
 
+        //Filter out if the solution is already in the matrix.
         for (int cy = 0; cy < map.length; cy++)
             for (int cx = 0; cx < map.length; cx++) {
                 result.remove(map[cy][cx]);
