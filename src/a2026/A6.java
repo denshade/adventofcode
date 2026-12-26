@@ -8,6 +8,9 @@ public class A6 {
         boolean isCorner() {
             return connected.size() == 2;
         }
+        boolean isBorder() {
+            return connected.size() <= 3;
+        }
     }
 
     public static Node parseLine(String line){
@@ -119,6 +122,9 @@ public class A6 {
         for (int cy = 0; cy < map.length; cy++)
             for (int cx = 0; cx < map.length; cx++) {
                 result.remove(map[cy][cx]);
+        }
+        if (x == 0 || y == 0) {
+            result.removeIf(e -> !network.get(e).isBorder());
         }
         return result;
     }
