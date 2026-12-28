@@ -7,12 +7,16 @@ import static org.junit.jupiter.api.Assertions.*;
 class A9Test {
 
     private static String s = """
-            ...#..
-            ......
-            F...F.
-            L..7..
-            ......
-            ...#..
+            ..........
+            .|.F..|...
+            ..|....-..
+            ...L.F-..J
+            L...#...-.
+            .....-...|
+            ..7#L..|..
+            |.........
+            ..||..-.-.
+            ..........
             """;
 
     @Test

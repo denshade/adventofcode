@@ -1,5 +1,8 @@
 package a2026;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class A9 {
     enum BBool {
         Yes, No, Maybe
@@ -21,29 +24,33 @@ public class A9 {
             var bottomTerrain = getTerrain(y + 1, x);
             var leftTerrain = getTerrain(y, x - 1);
             var rightTerrain = getTerrain(y, x + 1);
+            List<Terrain> options = new ArrayList<>();
             // F
             if (no(topTerrain.hasOpeningToBottom()) && yes(bottomTerrain.hasOpeningToTop()) && no(leftTerrain.hasOpeningToRight()) && yes(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.TopRight;
+                options.add(Terrain.TopRight);
             }
             //|
             if (yes(topTerrain.hasOpeningToBottom()) && yes(bottomTerrain.hasOpeningToTop()) && no(leftTerrain.hasOpeningToRight()) && no(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.Vertical;
+                options.add(Terrain.Vertical);
             }
             //L
             if (yes(topTerrain.hasOpeningToBottom()) && no(bottomTerrain.hasOpeningToTop()) && no(leftTerrain.hasOpeningToRight()) && yes(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.BottomRight;
+                options.add(Terrain.BottomRight);
             }
             //-
             if (no(topTerrain.hasOpeningToBottom()) && no(bottomTerrain.hasOpeningToTop()) && yes(leftTerrain.hasOpeningToRight()) && yes(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.Horizontal;
+                options.add(Terrain.Horizontal);
             }
             //J
             if (yes(topTerrain.hasOpeningToBottom()) && no(bottomTerrain.hasOpeningToTop()) && yes(leftTerrain.hasOpeningToRight()) && no(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.BottomLeft;
+                options.add(Terrain.BottomLeft);
             }
             //7
             if (no(topTerrain.hasOpeningToBottom()) && yes(bottomTerrain.hasOpeningToTop()) && yes(leftTerrain.hasOpeningToRight()) && no(rightTerrain.hasOpeningToLeft())) {
-                return Terrain.TopLeft;
+                options.add(Terrain.TopLeft);
+            }
+            if (options.size() == 1) {
+                return options.get(0);
             }
 
             return null;
