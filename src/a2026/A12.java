@@ -22,11 +22,11 @@ public class A12 {
         if (recursionsLeft == 0) {
             return currentRoom.mundane[(int)y][(int)x];
         }
-        var divisor = Math.pow(currentRoom.mapLength(),recursionsLeft);
+        var divisor = Math.pow(currentRoom.mapLength(), recursionsLeft);
         var cy = (int)(y / divisor);
         var cx = (int)(x / divisor);
         var nextRoom = rooms.get(currentRoom.recursiveMap[cy][cx] +"");
-        return recurse(rooms, nextRoom, x % (int)divisor, y % (int)divisor, recursionsLeft - 1);
+        return recurse(rooms, nextRoom, y % (int)divisor, x % (int)divisor, recursionsLeft - 1);
     }
 
     public static Map<String, Room> parseBoards(String lines) {
