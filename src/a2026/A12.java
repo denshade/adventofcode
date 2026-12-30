@@ -2,18 +2,38 @@ package a2026;
 
 import java.sql.Array;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class A12 {
 
     public record Room(String name, char[][] recursiveMap, char[][] mundane) {
+        public int mapLength() {
+            return mundane.length;
+        }
     }
 
-    public static List<Room> parseBoards(String lines) {
+    public static char recurse(Map<String, Room> rooms, long y, long x, int recursionsLeft) {
+        return recurse(rooms, rooms.get("T"), y, x, recursionsLeft);
+    }
+
+    public static char recurse(Map<String, Room> rooms, Room currentRoom, long y, long x, int recursionsLeft) {
+        if (recursionsLeft == 0) {
+            return currentRoom.mundane[(int)y][(int)x];
+        }
+        var divisor = Math.pow(currentRoom.mapLength(),recursionsLeft);
+        var cy = (int)(y / divisor);
+        var cx = (int)(x / divisor);
+        var nextRoom = rooms.get(currentRoom.recursiveMap[cy][cx] +"");
+        return recurse(rooms, nextRoom, x % (int)divisor, y % (int)divisor, recursionsLeft - 1);
+    }
+
+    public static Map<String, Room> parseBoards(String lines) {
         enum Mode{
             Room, Recursive, Mundane, MundaneExit
         }
-        var rooms = new ArrayList<Room>();
+        var rooms = new HashMap<String, Room>();
         var mode = Mode.Room;
         var roomName = "";
         var recursiveLines = new ArrayList<String>();
@@ -49,7 +69,7 @@ public class A12 {
         return rooms;
     }
 
-    private static void addMap(ArrayList<String> recursiveLines, ArrayList<String> mundaneLines, ArrayList<Room> rooms, String roomName) {
+    private static void addMap(ArrayList<String> recursiveLines, ArrayList<String> mundaneLines, Map<String, Room> rooms, String roomName) {
         var recMap = new char[recursiveLines.size()][recursiveLines.get(0).length()];
         for (int y = 0; y < recursiveLines.size(); y++) {
             for (int x = 0; x < recursiveLines.get(y).length(); x++) {
@@ -63,6 +83,6 @@ public class A12 {
             }
         }
 
-        rooms.add(new Room(roomName, recMap, mundaneMap));
+        rooms.put(roomName, new Room(roomName, recMap, mundaneMap));
     }
 }

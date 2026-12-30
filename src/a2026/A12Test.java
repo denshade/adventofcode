@@ -70,4 +70,15 @@ class A12Test {
     public void l() {
         A12.parseBoards(s);
     }
+
+    @Test
+    public void print() {
+        for (int y = 0; y < 100; y++) {
+            for (int x = 0; x < 100; x++) {
+                System.out.print(A12.recurse(A12.parseBoards(s), y, x, 8));
+            }
+            System.out.println();
+        }
+    }
+
 }
