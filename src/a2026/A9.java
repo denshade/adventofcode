@@ -89,7 +89,7 @@ public class A9 {
         }
 
         BigInteger calculatePositionFactor(int y, int x) {
-            return BigInteger.valueOf(y).multiply(BigInteger.valueOf(1000)).add(BigInteger.valueOf(x + 1));
+            return BigInteger.valueOf(x).multiply(BigInteger.valueOf(1000)).add(BigInteger.valueOf(y + 1));
         }
 
         long basePrintTime(Terrain terrain) {
