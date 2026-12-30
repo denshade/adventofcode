@@ -57,15 +57,21 @@ public class A9 {
         }
 
         void guessBoard(){
-            for (int y = 0; y < terrains.length; y++)
-                for (int x = 0; x < terrains[0].length; x++) {
-                    if (terrains[y][x] == Terrain.Damaged) {
-                        var guess = guess(y, x);
-                        if (guess != null) {
-                            terrains[y][x] = guess;
+            boolean changes = true;
+            while (changes) {
+                changes = false;
+                for (int y = 0; y < terrains.length; y++)
+                    for (int x = 0; x < terrains[0].length; x++) {
+                        if (terrains[y][x] == Terrain.Damaged) {
+                            var guess = guess(y, x);
+                            if (guess != null) {
+                                terrains[y][x] = guess;
+                                changes = true;
+                            }
                         }
                     }
-                }
+
+            }
             System.out.println(terrains);
         }
 
