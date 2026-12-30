@@ -1,9 +1,7 @@
 package a2026;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class A12 {
@@ -29,8 +27,18 @@ public class A12 {
         return recurse(rooms, nextRoom, y % (int)divisor, x % (int)divisor, recursionsLeft - 1);
     }
 
+    public static long search(Map<String, Room> rooms) {
+        var room = rooms.get("T").mapLength();
+        for (int y = 0; y < 1000; y++) {
+            if (recurse(rooms, y, 0, 8) == '.') {
+                System.out.println(y);
+            }
+        }
+        return 0;
+    }
+
     public static Map<String, Room> parseBoards(String lines) {
-        enum Mode{
+        enum Mode {
             Room, Recursive, Mundane, MundaneExit
         }
         var rooms = new HashMap<String, Room>();

@@ -81,4 +81,9 @@ class A12Test {
         }
     }
 
+    @Test
+    public void search() {
+        A12.search(A12.parseBoards(s));
+    }
+
 }
