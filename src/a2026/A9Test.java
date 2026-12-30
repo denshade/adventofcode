@@ -29,5 +29,14 @@ class A9Test {
         A9.Map.fromString(s).guessBoard();
     }
 
+    @Test
+    void calculate() {
+        assertEquals(50104, A9.Map.fromString("""
+                F-7
+                |#|
+                L-J
+                """).calculatePrice().intValue());
+    }
+
 
 }

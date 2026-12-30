@@ -1,5 +1,6 @@
 package a2026;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,6 +75,35 @@ public class A9 {
             }
             System.out.println(terrains);
         }
+
+        BigInteger calculatePrice() {
+            var cur = BigInteger.ZERO;
+            for (int y = 0; y < terrains.length; y++) {
+                for (int x = 0; x < terrains[0].length; x++) {
+                  if (getTerrain(y, x) != Terrain.Obstruction && getTerrain(y, x) != Terrain.Damaged) {
+                      cur = cur.add(calculatePositionFactor(y, x).multiply(BigInteger.valueOf(basePrintTime(getTerrain(y,x)))));
+                  }
+                }
+            }
+            return cur;
+        }
+
+        BigInteger calculatePositionFactor(int y, int x) {
+            return BigInteger.valueOf(y).multiply(BigInteger.valueOf(1000)).add(BigInteger.valueOf(x + 1));
+        }
+
+        long basePrintTime(Terrain terrain) {
+            return switch (terrain) {
+                case Vertical -> 2;
+                case Horizontal -> 3;
+                case TopRight -> 5;
+                case TopLeft -> 7;
+                case BottomRight -> 11;
+                case BottomLeft -> 13;
+                default -> throw new IllegalArgumentException("cost of " + terrain);
+            };
+        }
+
 
 
         public static boolean yes(BBool b) {
