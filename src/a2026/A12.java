@@ -7,26 +7,29 @@ import java.util.List;
 public class A12 {
 
     public record Room(String name, char[][] recursiveMap, char[][] mundane) {
-
     }
+
     public static List<Room> parseBoards(String lines) {
+        enum Mode{
+            Room, Recursive, Mundane, MundaneExit
+        }
         var rooms = new ArrayList<Room>();
-        var mode = "room";
+        var mode = Mode.Room;
         var roomName = "";
         var recursiveLines = new ArrayList<String>();
         var mundaneLines = new ArrayList<String>();
         for (var line: lines.split("\n")) {
-            if (mode.equals("room") && !line.isEmpty()) {
+            if (mode == Mode.Room && !line.isEmpty()) {
                 var parts = line.split("\"");
                 roomName = parts[1];
             }
-            if (mode.equals("recursive") && !line.isEmpty()) {
+            if (mode == Mode.Recursive && !line.isEmpty()) {
                 recursiveLines.add(line);
             }
-            if (mode.equals("mundane") && !line.isEmpty()) {
+            if (mode == Mode.Mundane && !line.isEmpty()) {
                 mundaneLines.add(line);
             }
-            if (mode.equals("mundane_exit")) {
+            if (mode == Mode.MundaneExit) {
                 addMap(recursiveLines, mundaneLines, rooms, roomName);
                 recursiveLines.clear();
                 mundaneLines.clear();
@@ -34,11 +37,10 @@ public class A12 {
 
             if (line.isEmpty()) {
                 mode = switch (mode) {
-                    case "room" -> "recursive";
-                    case "recursive" -> "mundane";
-                    case "mundane" -> "mundane_exit";
-                    case "mundane_exit" -> "room";
-                    default -> throw new IllegalStateException("Unexpected value: " + mode);
+                    case Mode.Room -> Mode.Recursive;
+                    case Mode.Recursive -> Mode.Mundane;
+                    case Mode.Mundane -> Mode.MundaneExit;
+                    case Mode.MundaneExit -> Mode.Room;
                 };
             }
 
