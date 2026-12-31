@@ -4,6 +4,10 @@ import java.util.*;
 
 public class A12 {
 
+    record Point(long y, long x) {
+
+    }
+
     public record Room(String name, char[][] recursiveMap, char[][] mundane) {
         public int mapLength() {
             return mundane.length;
@@ -15,6 +19,10 @@ public class A12 {
     }
     public static char getValueAt(Map<String, Room> rooms, long y, long x) {
         return recurse(rooms, rooms.get("T"), y, x, 8);
+    }
+
+    public static char getValueAt(Map<String, Room> rooms, Point point) {
+        return recurse(rooms, rooms.get("T"), point.y, point.x, 8);
     }
 
     public static char recurse(Map<String, Room> rooms, Room currentRoom, long y, long x, int recursionsLeft) {
@@ -33,7 +41,8 @@ public class A12 {
 
     public static long search(Map<String, Room> rooms) {
         var roomLength = rooms.get("T").mapLength();
-        for (int y = 0; y < 1000; y++) {
+        long maxSize = (long)Math.pow(roomLength, 8);
+        for (long y = 0; y < maxSize; y++) {
             if (recurse(rooms, y, 0, 8) == '.') { // Never go back.
                 var res = search(rooms, y, 0);
                 if (res.isPresent()) {
@@ -44,61 +53,41 @@ public class A12 {
         return 0;
     }
     public static Optional<Long> search(Map<String, Room> rooms, long cy, long cx) {
-        return search(rooms, cy, cx, 0, 0, 0);
+        return search(rooms, new Point(cy, cx), new HashSet<Point>(), 0);
     }
 
-    public static Optional<Long> search(Map<String, Room> rooms, long cy, long cx, long prevY, long prevX, long steps) {
+    public static Optional<Long> search(Map<String, Room> rooms, Point current, Set<Point> history, long steps) {
         var roomLength = rooms.get("T").mapLength();
-        if (cx == Math.pow(roomLength,8) - 1) {
-            return Optional.of(steps + 1);
-        }
-        long best = Long.MAX_VALUE;
-        var rightValue = getValueAt(rooms, cy, cx + 1);
-        var leftValue = getValueAt(rooms, cy, cx - 1);
-        var upValue = getValueAt(rooms, cy - 1, cx);
-        var downValue = getValueAt(rooms, cy + 1, cx);
-        var count = List.of(rightValue, leftValue, upValue, downValue).stream().filter(c -> c == '#').count();
+        long cx = current.x;
+        long cy = current.y;
+        while (cx != Math.pow(roomLength,8) - 1) {
+            long best = Long.MAX_VALUE;
+            var rightPoint = new Point(cy, cx + 1);
+            var leftPoint = new Point(cy, cx - 1);
+            var upPoint = new Point(cy - 1, cx);
+            var downPoint = new Point(cy + 1, cx);
+            var options = new ArrayList<Point>();
+            for (Point p : List.of(rightPoint, leftPoint, upPoint, downPoint)) {
+                if (history.contains(p)) continue;
+                if (getValueAt(rooms, p) == '#') continue;
+                options.add(p);
+            }
 
-        if (rightValue != '#') {
-            if (prevY == cy && prevX == cx - 1) {
-                //skip
+            if (options.isEmpty()) {
+                return Optional.empty();
+            }
+            if (options.size() == 1) {
+                history.add(options.get(0));
+                steps++;
             } else {
-                var res = search(rooms, cy, cx + 1, cx, cy, steps + 1);
-                if (res.orElse(Long.MAX_VALUE) < best) {
-                    best = res.get();
+                for (var option : options) {
+                    var newHistory = new HashSet<>(history);
+                    var res = search(rooms, option, newHistory, steps + 1);
+                    if (res.orElse(Long.MAX_VALUE) < best) {
+                        best = res.get();
+                    }
                 }
             }
-        }
-        if (downValue != '#') {
-            if (prevY == cy - 1 && prevX == cx) {
-                //skip
-            }
-            var res = search(rooms, cy + 1, cx, cy, cx, steps + 1);
-            if (res.orElse(Long.MAX_VALUE) < best) {
-                best = res.get();
-            }
-        }
-        if (upValue != '#') {
-            if (prevY == cy + 1 && prevX == cx) {
-                //skip
-            }
-            var res = search(rooms, cy - 1, cx, cx, cy, steps + 1);
-            if (res.orElse(Long.MAX_VALUE) < best) {
-                best = res.get();
-            }
-        }
-        if (leftValue != '#') {
-            if (prevY == cy && prevX == cx + 1) {
-                //skip
-            }
-            var res = search(rooms, cy, cx - 1, cx, cy, steps + 1);
-            if (res.orElse(Long.MAX_VALUE) < best) {
-                best = res.get();
-            }
-        }
-
-        if (best < Long.MAX_VALUE) {
-            return Optional.of(best);
         }
         return Optional.empty();
     }

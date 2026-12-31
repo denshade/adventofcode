@@ -83,7 +83,7 @@ class A12Test {
 
     @Test
     public void search() {
-        A12.search(A12.parseBoards(s));
+        assertEquals(Long.MAX_VALUE, A12.search(A12.parseBoards(s)));
     }
 
 }
