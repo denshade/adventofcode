@@ -1,8 +1,6 @@
 package a2026;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class A12 {
 
@@ -15,8 +13,14 @@ public class A12 {
     public static char recurse(Map<String, Room> rooms, long y, long x, int recursionsLeft) {
         return recurse(rooms, rooms.get("T"), y, x, recursionsLeft);
     }
+    public static char getValueAt(Map<String, Room> rooms, long y, long x) {
+        return recurse(rooms, rooms.get("T"), y, x, 8);
+    }
 
     public static char recurse(Map<String, Room> rooms, Room currentRoom, long y, long x, int recursionsLeft) {
+        if (y < 0 || x < 0) {
+            return '#';
+        }
         if (recursionsLeft == 0) {
             return currentRoom.mundane[(int)y][(int)x];
         }
@@ -28,13 +32,75 @@ public class A12 {
     }
 
     public static long search(Map<String, Room> rooms) {
-        var room = rooms.get("T").mapLength();
+        var roomLength = rooms.get("T").mapLength();
         for (int y = 0; y < 1000; y++) {
-            if (recurse(rooms, y, 0, 8) == '.') {
-                System.out.println(y);
+            if (recurse(rooms, y, 0, 8) == '.') { // Never go back.
+                var res = search(rooms, y, 0);
+                if (res.isPresent()) {
+                    return res.get();
+                }
             }
         }
         return 0;
+    }
+    public static Optional<Long> search(Map<String, Room> rooms, long cy, long cx) {
+        return search(rooms, cy, cx, 0, 0, 0);
+    }
+
+    public static Optional<Long> search(Map<String, Room> rooms, long cy, long cx, long prevY, long prevX, long steps) {
+        var roomLength = rooms.get("T").mapLength();
+        if (cx == Math.pow(roomLength,8) - 1) {
+            return Optional.of(steps + 1);
+        }
+        long best = Long.MAX_VALUE;
+        var rightValue = getValueAt(rooms, cy, cx + 1);
+        var leftValue = getValueAt(rooms, cy, cx - 1);
+        var upValue = getValueAt(rooms, cy - 1, cx);
+        var downValue = getValueAt(rooms, cy + 1, cx);
+        var count = List.of(rightValue, leftValue, upValue, downValue).stream().filter(c -> c == '#').count();
+
+        if (rightValue != '#') {
+            if (prevY == cy && prevX == cx - 1) {
+                //skip
+            } else {
+                var res = search(rooms, cy, cx + 1, cx, cy, steps + 1);
+                if (res.orElse(Long.MAX_VALUE) < best) {
+                    best = res.get();
+                }
+            }
+        }
+        if (downValue != '#') {
+            if (prevY == cy - 1 && prevX == cx) {
+                //skip
+            }
+            var res = search(rooms, cy + 1, cx, cy, cx, steps + 1);
+            if (res.orElse(Long.MAX_VALUE) < best) {
+                best = res.get();
+            }
+        }
+        if (upValue != '#') {
+            if (prevY == cy + 1 && prevX == cx) {
+                //skip
+            }
+            var res = search(rooms, cy - 1, cx, cx, cy, steps + 1);
+            if (res.orElse(Long.MAX_VALUE) < best) {
+                best = res.get();
+            }
+        }
+        if (leftValue != '#') {
+            if (prevY == cy && prevX == cx + 1) {
+                //skip
+            }
+            var res = search(rooms, cy, cx - 1, cx, cy, steps + 1);
+            if (res.orElse(Long.MAX_VALUE) < best) {
+                best = res.get();
+            }
+        }
+
+        if (best < Long.MAX_VALUE) {
+            return Optional.of(best);
+        }
+        return Optional.empty();
     }
 
     public static Map<String, Room> parseBoards(String lines) {
