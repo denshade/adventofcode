@@ -6,7 +6,18 @@ import java.util.*;
 public class A12 {
 
     record Point(long y, long x) {
-
+        public static Point right(Point current) {
+            return new Point(current.y, current.x + 1);
+        }
+        public static Point left(Point current) {
+            return new Point(current.y, current.x - 1);
+        }
+        public static Point up(Point current) {
+            return new Point(current.y - 1, current.x);
+        }
+        public static Point down(Point current) {
+            return new Point(current.y + 1, current.x);
+        }
     }
 
     public record Room(String name, char[][] recursiveMap, char[][] mundane) {
@@ -62,15 +73,13 @@ public class A12 {
 
     public static Optional<Long> search(Map<String, Room> rooms, Point current, Set<Point> history, long steps) {
         var roomLength = rooms.get("T").mapLength();
-        long cx = current.x;
-        long cy = current.y;
         var roomLengthPow = BigInteger.valueOf(roomLength).pow(8).subtract(BigInteger.ONE);
-        while (!roomLengthPow.equals(BigInteger.valueOf(cx))) {
+        while (!roomLengthPow.equals(BigInteger.valueOf(current.x))) {
             long best = Long.MAX_VALUE;
-            var rightPoint = new Point(cy, cx + 1);
-            var leftPoint = new Point(cy, cx - 1);
-            var upPoint = new Point(cy - 1, cx);
-            var downPoint = new Point(cy + 1, cx);
+            var rightPoint = Point.right(current);
+            var leftPoint = Point.left(current);
+            var upPoint = Point.up(current);
+            var downPoint = Point.down(current);
             var options = new ArrayList<Point>();
             for (Point p : List.of(rightPoint, leftPoint, upPoint, downPoint)) {
                 if (history.contains(p)) continue;
@@ -82,9 +91,9 @@ public class A12 {
                 return Optional.empty();
             }
             if (options.size() == 1) {
-                history.add(options.get(0));
-                cy = options.get(0).y;
-                cx = options.get(0).x;
+                Point option = options.getFirst();
+                history.add(option);
+                current = new Point(option.y, option.x);
                 steps++;
             } else {
                 for (var option : options) {
