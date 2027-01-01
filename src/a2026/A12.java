@@ -54,7 +54,10 @@ public class A12 {
         return 0;
     }
     public static Optional<Long> search(Map<String, Room> rooms, long cy, long cx) {
-        return search(rooms, new Point(cy, cx), new HashSet<Point>(), 0);
+        var p = new Point(cy, cx);
+        HashSet<Point> history = new HashSet<>();
+        history.add(p);
+        return search(rooms, new Point(cy, cx), history, 0);
     }
 
     public static Optional<Long> search(Map<String, Room> rooms, Point current, Set<Point> history, long steps) {
@@ -80,6 +83,8 @@ public class A12 {
             }
             if (options.size() == 1) {
                 history.add(options.get(0));
+                cy = options.get(0).y;
+                cx = options.get(0).x;
                 steps++;
             } else {
                 for (var option : options) {
