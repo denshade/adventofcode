@@ -44,7 +44,7 @@ public class A12 {
         var divisor = BigInteger.valueOf(currentRoom.mapLength()).pow(recursionsLeft).longValue();
         var cy = (int)(y / divisor);
         var cx = (int)(x / divisor);
-        var nextRoom = rooms.get(currentRoom.recursiveMap[cy][cx] +"");
+        var nextRoom = rooms.get(String.valueOf(currentRoom.recursiveMap[cy][cx]));
         return recurse(rooms, nextRoom, y % (int)divisor, x % (int)divisor, recursionsLeft - 1);
     }
 
@@ -70,7 +70,8 @@ public class A12 {
 
     public static Optional<Long> search(Map<String, Room> rooms, Point current, Set<Point> history, long steps) {
         var roomLength = rooms.get("T").mapLength();
-        var roomLengthPow = BigInteger.valueOf(roomLength).pow(8).subtract(BigInteger.ONE);
+        var roomLengthPow = BigInteger.valueOf(9765625); // BigInteger.valueOf(roomLength).pow(8).subtract(BigInteger.ONE);
+
         while (!roomLengthPow.equals(BigInteger.valueOf(current.x))) {
             long best = Long.MAX_VALUE;
             var rightPoint = Point.right(current);
