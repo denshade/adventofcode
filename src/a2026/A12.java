@@ -135,13 +135,13 @@ public class A12 {
     }
 
     private static void addMap(ArrayList<String> recursiveLines, ArrayList<String> mundaneLines, Map<String, Room> rooms, String roomName) {
-        var recMap = new char[recursiveLines.size()][recursiveLines.get(0).length()];
+        var recMap = new char[recursiveLines.size()][recursiveLines.getFirst().length()];
         for (int y = 0; y < recursiveLines.size(); y++) {
             for (int x = 0; x < recursiveLines.get(y).length(); x++) {
                 recMap[y][x] = recursiveLines.get(y).charAt(x);
             }
         }
-        var mundaneMap = new char[mundaneLines.size()][mundaneLines.get(0).length()];
+        var mundaneMap = new char[mundaneLines.size()][mundaneLines.getFirst().length()];
         for (int y = 0; y < mundaneLines.size(); y++) {
             for (int x = 0; x < mundaneLines.get(y).length(); x++) {
                 mundaneMap[y][x] = mundaneLines.get(y).charAt(x);
