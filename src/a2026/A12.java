@@ -29,9 +29,6 @@ public class A12 {
     public static char recurse(Map<String, Room> rooms, long y, long x, int recursionsLeft) {
         return recurse(rooms, rooms.get("T"), y, x, recursionsLeft);
     }
-    public static char getValueAt(Map<String, Room> rooms, long y, long x) {
-        return recurse(rooms, rooms.get("T"), y, x, 8);
-    }
 
     public static char getValueAt(Map<String, Room> rooms, Point point) {
         return recurse(rooms, rooms.get("T"), point.y, point.x, 8);
@@ -44,7 +41,7 @@ public class A12 {
         if (recursionsLeft == 0) {
             return currentRoom.mundane[(int)y][(int)x];
         }
-        var divisor = Math.pow(currentRoom.mapLength(), recursionsLeft);
+        var divisor = BigInteger.valueOf(currentRoom.mapLength()).pow(recursionsLeft).longValue();
         var cy = (int)(y / divisor);
         var cx = (int)(x / divisor);
         var nextRoom = rooms.get(currentRoom.recursiveMap[cy][cx] +"");
