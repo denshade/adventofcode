@@ -1,5 +1,6 @@
 package a2026;
 
+import java.math.BigInteger;
 import java.util.*;
 
 public class A12 {
@@ -41,7 +42,7 @@ public class A12 {
 
     public static long search(Map<String, Room> rooms) {
         var roomLength = rooms.get("T").mapLength();
-        long maxSize = (long)Math.pow(roomLength, 8);
+        long maxSize = BigInteger.valueOf(roomLength).pow(8).longValue();
         for (long y = 0; y < maxSize; y++) {
             if (recurse(rooms, y, 0, 8) == '.') { // Never go back.
                 var res = search(rooms, y, 0);
@@ -60,7 +61,8 @@ public class A12 {
         var roomLength = rooms.get("T").mapLength();
         long cx = current.x;
         long cy = current.y;
-        while (cx != Math.pow(roomLength,8) - 1) {
+        var roomLengthPow = BigInteger.valueOf(roomLength).pow(8).subtract(BigInteger.ONE);
+        while (!roomLengthPow.equals(BigInteger.valueOf(cx))) {
             long best = Long.MAX_VALUE;
             var rightPoint = new Point(cy, cx + 1);
             var leftPoint = new Point(cy, cx - 1);
