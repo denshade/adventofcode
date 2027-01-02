@@ -57,7 +57,7 @@ public class A12 {
         var roomLength = rooms.get("T").mapLength();
         long maxSize = BigInteger.valueOf(roomLength).pow(RECURSIONS).longValue();
         for (long y = 0; y < maxSize; y++) {
-            if (recurse(rooms, y, 0, RECURSIONS) == '.') { // Never go back.
+            if (recurse(rooms, y, 0, RECURSIONS) == '.') {
                 var res = search(rooms, y, 0);
                 if (res.isPresent()) {
                     return res.get();
@@ -107,9 +107,10 @@ public class A12 {
                         best = res.get();
                     }
                 }
+                return best < Long.MAX_VALUE ? Optional.of(best) : Optional.empty();
             }
         }
-        return best < Long.MAX_VALUE? Optional.of(best) : Optional.empty();
+        return Optional.of(steps);
     }
 
     public static Map<String, Room> parseBoards(String lines) {
