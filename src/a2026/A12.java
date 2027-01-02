@@ -43,7 +43,10 @@ public class A12 {
         if (recursionsLeft == 0) {
             return currentRoom.mundane[(int)y][(int)x];
         }
-        var divisor = BigInteger.valueOf(currentRoom.mapLength()).pow(recursionsLeft).longValue();
+        var divisor = BigInteger.valueOf(currentRoom.mapLength()).pow(recursionsLeft).longValue(); //9765625
+        if (divisor != 9765625 && recursionsLeft == RECURSIONS) {
+            throw new RuntimeException("Invalid");
+        }
         var cy = (int)(y / divisor);
         var cx = (int)(x / divisor);
         var nextRoom = rooms.get(String.valueOf(currentRoom.recursiveMap[cy][cx]));
@@ -98,6 +101,7 @@ public class A12 {
             } else {
                 for (var option : options) {
                     var newHistory = new HashSet<>(history);
+                    newHistory.add(option);
                     var res = search(rooms, option, newHistory, steps + 1);
                     if (res.orElse(Long.MAX_VALUE) < best) {
                         best = res.get();
