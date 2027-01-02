@@ -74,8 +74,8 @@ public class A12 {
         var roomLength = rooms.get("T").mapLength();
         var roomLengthPow =  BigInteger.valueOf(roomLength).pow(RECURSIONS).subtract(BigInteger.ONE); // BigInteger.valueOf(9765625);
 
-        while (!roomLengthPow.equals(BigInteger.valueOf(current.x))) {
-            long best = Long.MAX_VALUE;
+        long best = Long.MAX_VALUE;
+        while (BigInteger.valueOf(current.x).compareTo(roomLengthPow) < 0) {
             var rightPoint = Point.right(current);
             var leftPoint = Point.left(current);
             var upPoint = Point.up(current);
@@ -105,7 +105,7 @@ public class A12 {
                 }
             }
         }
-        return Optional.empty();
+        return best < Long.MAX_VALUE? Optional.of(best) : Optional.empty();
     }
 
     public static Map<String, Room> parseBoards(String lines) {
