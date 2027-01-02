@@ -104,7 +104,7 @@ class A12Test {
     public void print() {
         for (int y = 0; y < 25; y++) {
             for (int x = 0; x < 70; x++) {
-                assertEquals(ex.split("\n")[y].charAt(x), A12.recurse(A12.parseBoards(s), y, x, 8));
+                assertEquals(ex.split("\n")[y].charAt(x), A12.recurse(A12.parseBoards(s), y, x, 10));
             }
         }
     }
@@ -114,7 +114,7 @@ class A12Test {
     public void print2() {
         for (int y = 0; y < 25; y++) {
             for (int x = 9765625 - 70; x < 9765625; x++) {
-                System.out.println(A12.recurse(A12.parseBoards(s), y, x, 8));
+                System.out.print(A12.recurse(A12.parseBoards(s), y, x, 10));
             }
             System.out.println();
         }
