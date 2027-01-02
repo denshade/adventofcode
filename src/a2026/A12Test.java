@@ -109,6 +109,17 @@ class A12Test {
         }
     }
 
+
+    @Test
+    public void print2() {
+        for (int y = 0; y < 25; y++) {
+            for (int x = 9765625 - 70; x < 9765625; x++) {
+                System.out.println(A12.recurse(A12.parseBoards(s), y, x, 8));
+            }
+            System.out.println();
+        }
+    }
+
     @Test
     public void search() {
         assertEquals(19472200, A12.search(A12.parseBoards(s)));

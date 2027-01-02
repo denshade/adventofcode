@@ -5,6 +5,8 @@ import java.util.*;
 
 public class A12 {
 
+    public static final int RECURSIONS = 10;
+
     record Point(long y, long x) {
         public static Point right(Point current) {
             return new Point(current.y, current.x + 1);
@@ -31,7 +33,7 @@ public class A12 {
     }
 
     public static char getValueAt(Map<String, Room> rooms, Point point) {
-        return recurse(rooms, rooms.get("T"), point.y, point.x, 8);
+        return recurse(rooms, rooms.get("T"), point.y, point.x, RECURSIONS);
     }
 
     public static char recurse(Map<String, Room> rooms, Room currentRoom, long y, long x, int recursionsLeft) {
@@ -50,9 +52,9 @@ public class A12 {
 
     public static long search(Map<String, Room> rooms) {
         var roomLength = rooms.get("T").mapLength();
-        long maxSize = BigInteger.valueOf(roomLength).pow(8).longValue();
+        long maxSize = BigInteger.valueOf(roomLength).pow(RECURSIONS).longValue();
         for (long y = 0; y < maxSize; y++) {
-            if (recurse(rooms, y, 0, 8) == '.') { // Never go back.
+            if (recurse(rooms, y, 0, RECURSIONS) == '.') { // Never go back.
                 var res = search(rooms, y, 0);
                 if (res.isPresent()) {
                     return res.get();
@@ -70,7 +72,7 @@ public class A12 {
 
     public static Optional<Long> search(Map<String, Room> rooms, Point current, Set<Point> history, long steps) {
         var roomLength = rooms.get("T").mapLength();
-        var roomLengthPow = BigInteger.valueOf(9765625); // BigInteger.valueOf(roomLength).pow(8).subtract(BigInteger.ONE);
+        var roomLengthPow =  BigInteger.valueOf(roomLength).pow(RECURSIONS).subtract(BigInteger.ONE); // BigInteger.valueOf(9765625);
 
         while (!roomLengthPow.equals(BigInteger.valueOf(current.x))) {
             long best = Long.MAX_VALUE;
